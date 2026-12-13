@@ -1,723 +1,283 @@
 <!DOCTYPE html>
+<!--
+  Title: UAP Research Desk — Evolve The Cosmos landing page
+  File: index.html (single file: HTML + Tailwind + JS)
+  Email signup posts to Kit form KIT_FORM_ID (script at the bottom)
+  (ConvertKit / Kit form id for the email signup). Free list only for now; paid plans come later.
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="tiktok-domain-verification" content="Wl0oQ7HvUjOt9YWV0tSrdltX7yJshQg1" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evolve The Cosmos — AI-Powered Cognitive Evolution</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500&display=swap" rel="stylesheet">
-<script src="https://app.lemonsqueezy.com/js/lemon.js" defer></script>
+<title>UAP Research Desk | Evolve The Cosmos</title>
+<meta name="description" content="A weekly, source-linked brief on UAP and UFO news: government records, hearings, studies and sightings, rated for evidence strength. Analysis, not hype.">
+<meta property="og:title" content="UAP Research Desk | Evolve The Cosmos">
+<meta property="og:description" content="Every week: what actually happened in UAP news, linked to primary sources and rated for evidence strength.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://evolvethecosmos.com/">
+<link rel="canonical" href="https://evolvethecosmos.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { deep: '#030308', cyan: { glow: '#00f5ff' }, violet: { glow: '#7b2fff' }, ink: '#e8e8f0', dim: '#8a8aa8' },
+        fontFamily: { display: ['Orbitron', 'sans-serif'], body: ['Rajdhani', 'sans-serif'] }
+      }
+    }
+  };
+</script>
 <style>
-  :root {
-    --black: #000000;
-    --deep: #030308;
-    --accent: #00f5ff;
-    --accent2: #7b2fff;
-    --gold: #ffd700;
-    --white: #e8e8f0;
-    --dim: #6b6b8a;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--deep);
-    color: var(--white);
-    font-family: 'Rajdhani', sans-serif;
-    overflow-x: hidden;
-    cursor: none;
-  }
-
-  .cursor {
-    width: 12px; height: 12px;
-    background: var(--accent);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.1s ease;
-    box-shadow: 0 0 20px var(--accent);
-  }
-  .cursor-ring {
-    width: 36px; height: 36px;
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 9998;
-    transition: all 0.15s ease;
-    opacity: 0.5;
-  }
-
-  .stars {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .grid-overlay {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background-image:
-      linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+  body { background: #030308; }
+  #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .grid-bg {
+    background-image: linear-gradient(rgba(0,245,255,0.035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,245,255,0.035) 1px, transparent 1px);
     background-size: 60px 60px;
-    pointer-events: none;
-    z-index: 1;
   }
-
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 24px 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(0,245,255,0.1);
-    background: rgba(3,3,8,0.8);
-    backdrop-filter: blur(20px);
-  }
-  .logo {
-    font-family: 'Orbitron', monospace;
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 4px;
-    color: var(--accent);
-    text-transform: uppercase;
-  }
-  .logo span { color: var(--gold); }
-  .nav-links { display: flex; gap: 40px; }
-  .nav-links a {
-    color: var(--dim);
-    text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    transition: color 0.3s;
-    font-weight: 500;
-  }
-  .nav-links a:hover { color: var(--accent); }
-
-  .hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 120px 48px 80px;
-    z-index: 2;
-  }
-
-  .hero-tag {
-    font-size: 11px;
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 32px;
-    opacity: 0;
-    animation: fadeUp 1s ease 0.2s forwards;
-  }
-
-  .hero h1 {
-    font-family: 'Orbitron', monospace;
-    font-size: clamp(42px, 8vw, 96px);
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: -2px;
-    margin-bottom: 24px;
-    opacity: 0;
-    animation: fadeUp 1s ease 0.4s forwards;
-  }
-  .line1 { display: block; color: var(--white); }
-  .line2 {
-    display: block;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-sub {
-    font-size: 18px;
-    color: var(--dim);
-    max-width: 560px;
-    line-height: 1.7;
-    margin-bottom: 56px;
-    font-weight: 300;
-    letter-spacing: 1px;
-    opacity: 0;
-    animation: fadeUp 1s ease 0.6s forwards;
-  }
-
-  .hero-cta {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-    opacity: 0;
-    animation: fadeUp 1s ease 0.8s forwards;
-  }
-
-  .btn-primary {
-    padding: 16px 40px;
-    background: var(--accent);
-    color: var(--black);
-    font-family: 'Orbitron', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-decoration: none;
-    display: inline-block;
-    transition: all 0.3s ease;
-    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
-  }
-  .btn-primary:hover {
-    background: var(--white);
-    transform: translateY(-2px);
-    box-shadow: 0 20px 60px rgba(0,245,255,0.3);
-  }
-
-  .btn-secondary {
-    padding: 16px 40px;
-    background: transparent;
-    color: var(--accent);
-    font-family: 'Orbitron', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 1px solid rgba(0,245,255,0.4);
-    display: inline-block;
-    transition: all 0.3s ease;
-    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
-  }
-  .btn-secondary:hover {
-    border-color: var(--accent);
-    background: rgba(0,245,255,0.05);
-    transform: translateY(-2px);
-  }
-
-  .orbital {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid rgba(0,245,255,0.1);
-    animation: rotate var(--dur) linear infinite;
-    pointer-events: none;
-  }
-  @keyframes rotate {
-    from { transform: translate(-50%, -50%) rotate(0deg); }
-    to { transform: translate(-50%, -50%) rotate(360deg); }
-  }
-
-  .stats {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: rgba(0,245,255,0.1);
-    border-top: 1px solid rgba(0,245,255,0.1);
-    border-bottom: 1px solid rgba(0,245,255,0.1);
-  }
-  .stat {
-    padding: 48px 40px;
-    background: var(--deep);
-    text-align: center;
-    transition: background 0.3s;
-  }
-  .stat:hover { background: rgba(0,245,255,0.03); }
-  .stat-number {
-    font-family: 'Orbitron', monospace;
-    font-size: 48px;
-    font-weight: 900;
-    color: var(--accent);
-    line-height: 1;
-  }
-  .stat-number span { font-size: 28px; }
-  .stat-label {
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--dim);
-    margin-top: 12px;
-  }
-
-  section {
-    position: relative;
-    z-index: 2;
-    padding: 120px 48px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .section-tag {
-    font-size: 11px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: var(--accent2);
-    margin-bottom: 20px;
-    font-family: 'Orbitron', monospace;
-    display: block;
-  }
-
-  .section-title {
-    font-family: 'Orbitron', monospace;
-    font-size: clamp(32px, 5vw, 56px);
-    font-weight: 900;
-    line-height: 1.1;
-    margin-bottom: 24px;
-    color: var(--white);
-  }
-
-  .section-sub {
-    font-size: 17px;
-    color: var(--dim);
-    max-width: 600px;
-    line-height: 1.8;
-    font-weight: 300;
-  }
-
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1px;
-    background: rgba(0,245,255,0.08);
-    margin-top: 64px;
-    border: 1px solid rgba(0,245,255,0.08);
-  }
-
-  .card {
-    background: var(--deep);
-    padding: 48px 40px;
-    transition: background 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s ease;
-  }
-  .card:hover { background: rgba(0,245,255,0.02); }
-  .card:hover::before { transform: scaleX(1); }
-
-  .card-num {
-    font-family: 'Orbitron', monospace;
-    font-size: 48px;
-    font-weight: 900;
-    color: rgba(0,245,255,0.05);
-    line-height: 1;
-    display: block;
-    margin-bottom: 16px;
-  }
-  .card-icon {
-    font-size: 32px;
-    display: block;
-    margin-bottom: 20px;
-  }
-  .card h3 {
-    font-family: 'Orbitron', monospace;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--white);
-    margin-bottom: 16px;
-    text-transform: uppercase;
-  }
-  .card p {
-    font-size: 15px;
-    color: var(--dim);
-    line-height: 1.8;
-    font-weight: 300;
-  }
-
-  .card-price {
-    font-family: 'Orbitron', monospace;
-    font-size: 28px;
-    font-weight: 900;
-    color: var(--accent);
-    margin-top: 28px;
-    display: block;
-  }
-  .card-price-sub {
-    font-size: 11px;
-    color: var(--dim);
-    letter-spacing: 2px;
-    font-family: 'Rajdhani', sans-serif;
-    font-weight: 400;
-    margin-left: 6px;
-  }
-  .card-btn {
-    display: inline-block;
-    margin-top: 24px;
-    padding: 12px 28px;
-    background: transparent;
-    color: var(--accent);
-    border: 1px solid rgba(0,245,255,0.3);
-    font-family: 'Orbitron', monospace;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
-  }
-  .card-btn:hover {
-    background: var(--accent);
-    color: var(--black);
-    border-color: var(--accent);
-  }
-  .divider {
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(0,245,255,0.2), transparent);
-    position: relative;
-    z-index: 2;
-  }
-
-  footer {
-    position: relative;
-    z-index: 2;
-    padding: 48px;
-    border-top: 1px solid rgba(0,245,255,0.1);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 24px;
-  }
-  footer p {
-    color: var(--dim);
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
-  .footer-links { display: flex; gap: 32px; }
-  .footer-links a {
-    color: var(--dim);
-    text-decoration: none;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: color 0.3s;
-  }
-  .footer-links a:hover { color: var(--accent); }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .scanline {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: repeating-linear-gradient(
-      0deg, transparent, transparent 2px,
-      rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px
-    );
-    pointer-events: none;
-    z-index: 3;
-  }
-
-  @media (max-width: 768px) {
-    nav { padding: 20px 24px; }
-    .nav-links { display: none; }
-    .hero { padding: 100px 24px 60px; }
-    .stats { grid-template-columns: 1fr; }
-    section { padding: 80px 24px; }
-    .cards { grid-template-columns: 1fr; }
-    footer { padding: 32px 24px; flex-direction: column; text-align: center; }
-  }
+  .glow { text-shadow: 0 0 24px rgba(0,245,255,0.45); }
+  .card { background: rgba(10,10,24,0.78); border: 1px solid rgba(0,245,255,0.14); backdrop-filter: blur(6px); }
+  .btn { display: inline-block; font-family: 'Orbitron', sans-serif; letter-spacing: .08em; font-size: .8rem; padding: .9rem 1.6rem; border-radius: .35rem; transition: all .2s; }
+  .btn-primary { background: #00f5ff; color: #030308; font-weight: 700; box-shadow: 0 0 22px rgba(0,245,255,.35); }
+  .btn-primary:hover { box-shadow: 0 0 36px rgba(0,245,255,.6); transform: translateY(-1px); }
+  .btn-ghost { border: 1px solid rgba(0,245,255,.5); color: #00f5ff; }
+  .btn-ghost:hover { background: rgba(0,245,255,.08); }
+  .tag { font-family: 'Orbitron', sans-serif; font-size: .65rem; letter-spacing: .14em; padding: .2rem .5rem; border-radius: .25rem; }
+  :focus-visible { outline: 2px solid #00f5ff; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
-<body>
+<body class="font-body text-ink text-lg antialiased">
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="grid-bg fixed inset-0 z-0 pointer-events-none" aria-hidden="true"></div>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-<div class="scanline"></div>
-<div class="grid-overlay"></div>
-<canvas class="stars" id="stars"></canvas>
+<div class="relative z-10">
 
-<nav>
-  <div class="logo">Evolve <span>The</span> Cosmos</div>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#products">Products</a>
-    <a href="/store">Store</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
+  <!-- NAV -->
+  <header class="sticky top-0 z-40 bg-deep/80 backdrop-blur border-b border-cyan-glow/10">
+    <nav class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <a href="/" class="font-display font-bold tracking-widest text-sm text-ink">EVOLVE<span class="text-cyan-glow">·</span>THE<span class="text-cyan-glow">·</span>COSMOS</a>
+      <div class="hidden md:flex gap-8 text-dim text-base">
+        <a href="#sample" class="hover:text-cyan-glow">Sample brief</a>
+        <a href="#method" class="hover:text-cyan-glow">Method</a>
+      </div>
+      <a href="#signup" class="btn btn-ghost !py-2 !px-4">GET THE FREE BRIEF</a>
+    </nav>
+  </header>
 
-<div class="hero">
-  <div class="orbital" style="width:600px;height:600px;top:50%;left:50%;--dur:40s;"></div>
-  <div class="orbital" style="width:900px;height:900px;top:50%;left:50%;--dur:70s;border-color:rgba(123,47,255,0.08);"></div>
-  <div class="orbital" style="width:1200px;height:1200px;top:50%;left:50%;--dur:100s;border-color:rgba(255,215,0,0.04);"></div>
+  <main>
+    <!-- HERO / PROMISE -->
+    <section class="max-w-4xl mx-auto px-5 pt-20 pb-16 text-center">
+      <p class="tag inline-block bg-cyan-glow/10 text-cyan-glow mb-6">UAP RESEARCH DESK · WEEKLY</p>
+      <h1 class="font-display font-black text-4xl md:text-6xl leading-tight glow">UAP news, <br class="hidden md:block">minus the noise.</h1>
+      <p class="mt-6 text-xl md:text-2xl text-dim max-w-2xl mx-auto">Every Friday, one brief on what actually happened in UAP and UFO research that week. Every claim links to its primary source and gets an evidence rating, so you can tell a document from a rumor in ten minutes.</p>
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#signup" class="btn btn-primary">SEND ME THE FREE BRIEF</a>
+        <a href="#sample" class="btn btn-ghost">READ A SAMPLE FIRST</a>
+      </div>
+      <p class="mt-5 text-sm text-dim">Free every week. No spam. Unsubscribe in one click.</p>
+    </section>
 
-  <p class="hero-tag">Cognitive Evolution & AI Automation</p>
-  <h1>
-    <span class="line1">Evolve The</span>
-    <span class="line2">Cosmos</span>
-  </h1>
-  <p class="hero-sub">
-    Harnessing artificial intelligence to accelerate human potential.
-    We build autonomous content systems and AI-powered tools for the next era of cognitive evolution.
-  </p>
-  <div class="hero-cta">
-    <a href="#products" class="btn-primary">View Products</a>
-    <a href="#contact" class="btn-secondary">Get In Touch</a>
-  </div>
+    <!-- WHAT YOU GET -->
+    <section class="max-w-6xl mx-auto px-5 py-12">
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="card rounded-lg p-6">
+          <p class="font-display text-cyan-glow text-sm tracking-widest">01 · THE WEEK</p>
+          <h2 class="font-display text-xl mt-3">What happened</h2>
+          <p class="mt-2 text-dim">Government releases, hearings, legislation, studies and notable sightings, in plain language. Five to eight items, ranked by importance.</p>
+        </div>
+        <div class="card rounded-lg p-6">
+          <p class="font-display text-cyan-glow text-sm tracking-widest">02 · THE SOURCES</p>
+          <h2 class="font-display text-xl mt-3">Where it came from</h2>
+          <p class="mt-2 text-dim">A direct link to the original record for each item: the report, the transcript, the filing. Not a link to someone else's video about it.</p>
+        </div>
+        <div class="card rounded-lg p-6">
+          <p class="font-display text-cyan-glow text-sm tracking-widest">03 · THE RATING</p>
+          <h2 class="font-display text-xl mt-3">How solid it is</h2>
+          <p class="mt-2 text-dim">Every item is rated Documented, Testimony, Reported or Unverified, so you know exactly what kind of evidence you are looking at.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAMPLE BRIEF -->
+    <section id="sample" class="max-w-4xl mx-auto px-5 py-16">
+      <div class="text-center mb-10">
+        <p class="tag inline-block bg-violet-glow/20 text-violet-300 mb-4">SAMPLE BRIEF</p>
+        <h2 class="font-display font-bold text-3xl md:text-4xl">This is what lands in your inbox</h2>
+        <p class="mt-3 text-dim">A shortened example built from well-documented public records, to show the format.</p>
+      </div>
+
+      <article class="card rounded-xl p-6 md:p-10">
+        <header class="border-b border-cyan-glow/10 pb-5 mb-6">
+          <p class="font-display text-xs tracking-widest text-dim">UAP RESEARCH DESK · SAMPLE ISSUE</p>
+          <h3 class="font-display text-2xl mt-2">The official record, in three documents</h3>
+          <p class="text-dim mt-2">Reading time: 4 minutes</p>
+        </header>
+
+        <div class="space-y-8">
+          <div>
+            <div class="flex flex-wrap items-center gap-3"><span class="tag bg-emerald-400/15 text-emerald-300">DOCUMENTED</span><span class="text-dim text-sm">Congressional hearing · July 2023</span></div>
+            <h4 class="font-display text-lg mt-3">House Oversight holds a public UAP hearing</h4>
+            <p class="mt-2 text-dim">Former intelligence officer David Grusch and former Navy aviators David Fravor and Ryan Graves testified under oath. The hearing itself and the video record are documented. The claims made in it are testimony and are rated separately below.</p>
+            <p class="mt-2 text-sm"><span class="text-ink">Why it matters:</span> <span class="text-dim">It moved the topic from anonymous sourcing to sworn, on-the-record statements before Congress.</span></p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-3"><span class="tag bg-amber-400/15 text-amber-300">TESTIMONY</span><span class="text-dim text-sm">Same hearing</span></div>
+            <h4 class="font-display text-lg mt-3">Claims of a crash-retrieval program</h4>
+            <p class="mt-2 text-dim">Grusch testified that he was told of a long-running program to retrieve and study non-human craft. He said this was based on interviews with others, not on what he saw himself. No physical evidence was presented publicly.</p>
+            <p class="mt-2 text-sm"><span class="text-ink">Desk take:</span> <span class="text-dim">Serious testimony, secondhand by his own account. Watch for anything that would move it to Documented.</span></p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-3"><span class="tag bg-emerald-400/15 text-emerald-300">DOCUMENTED</span><span class="text-dim text-sm">NASA report · September 2023</span></div>
+            <h4 class="font-display text-lg mt-3">NASA's independent study team publishes its findings</h4>
+            <p class="mt-2 text-dim">The panel found no evidence that UAP are extraterrestrial, and also said the existing data is too poor to settle many cases. It recommended better sensors, standard reporting and less stigma for pilots who report.</p>
+            <p class="mt-2 text-sm"><span class="text-ink">Why it matters:</span> <span class="text-dim">The main problem it names is data quality, not a conclusion either way.</span></p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-3"><span class="tag bg-emerald-400/15 text-emerald-300">DOCUMENTED</span><span class="text-dim text-sm">Pentagon AARO report · March 2024</span></div>
+            <h4 class="font-display text-lg mt-3">AARO's historical review finds no evidence of recovered craft</h4>
+            <p class="mt-2 text-dim">Volume 1 of the Department of Defense's historical record report said it found no verifiable evidence of extraterrestrial technology or of a hidden reverse-engineering program. Critics argued the review was not broad enough.</p>
+            <p class="mt-2 text-sm"><span class="text-ink">Desk take:</span> <span class="text-dim">Read it next to the 2023 testimony. The two directly contradict each other, which is the central open question.</span></p>
+          </div>
+        </div>
+
+        <footer class="mt-8 pt-5 border-t border-cyan-glow/10 text-sm text-dim">
+          Full issues include direct links to each record, a "what to watch next week" section and a short archive index.
+        </footer>
+      </article>
+    </section>
+
+    <!-- METHOD & SOURCES -->
+    <section id="method" class="max-w-6xl mx-auto px-5 py-16">
+      <div class="text-center mb-10">
+        <h2 class="font-display font-bold text-3xl md:text-4xl">How the Desk works</h2>
+        <p class="mt-3 text-dim max-w-2xl mx-auto">A skeptical niche deserves a transparent method. Here is exactly what we read and how we rate it.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="card rounded-lg p-6">
+          <h3 class="font-display text-lg text-cyan-glow">What we track</h3>
+          <ul class="mt-4 space-y-2 text-dim list-disc pl-5">
+            <li>Official releases from the Pentagon's AARO, the Intelligence Community and NASA</li>
+            <li>Congressional hearings, bills and defense authorization language</li>
+            <li>Freedom of Information Act releases and court filings</li>
+            <li>Peer-reviewed papers and preprints on UAP detection and analysis</li>
+            <li>Major news reporting, checked against the original records</li>
+          </ul>
+        </div>
+        <div class="card rounded-lg p-6">
+          <h3 class="font-display text-lg text-cyan-glow">How we rate evidence</h3>
+          <dl class="mt-4 space-y-3">
+            <div><dt class="font-semibold text-emerald-300">Documented</dt><dd class="text-dim">An official record, filing or published study you can read yourself.</dd></div>
+            <div><dt class="font-semibold text-amber-300">Testimony</dt><dd class="text-dim">On-the-record statements by named people. Credible is not the same as proven.</dd></div>
+            <div><dt class="font-semibold text-sky-300">Reported</dt><dd class="text-dim">Established outlets citing sources we cannot check ourselves.</dd></div>
+            <div><dt class="font-semibold text-rose-300">Unverified</dt><dd class="text-dim">Social posts, anonymous claims and viral clips. Included only when they spread widely, and labeled clearly.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SIGNUP -->
+    <section id="signup" class="max-w-3xl mx-auto px-5 py-16">
+      <div class="card rounded-xl p-8 md:p-12 text-center">
+        <h2 class="font-display font-bold text-3xl">Get Friday's free brief</h2>
+        <p class="mt-3 text-dim">The top UAP stories of the week, rated and sourced. Free.</p>
+        <form id="signup-form" class="mt-8 flex flex-col sm:flex-row gap-3" novalidate>
+          <label for="email" class="sr-only">Email address</label>
+          <input id="email" name="email_address" type="email" required autocomplete="email" placeholder="you@example.com"
+                 class="flex-1 bg-deep border border-cyan-glow/30 rounded px-4 py-3 text-ink placeholder-dim focus:border-cyan-glow outline-none">
+          <button type="submit" class="btn btn-primary">SUBSCRIBE</button>
+        </form>
+        <div id="signup-status" role="status" aria-live="polite" class="hidden mt-5 rounded px-4 py-3 text-base"></div>
+        <p class="mt-4 text-sm text-dim">By subscribing you agree to our <a href="/privacy-policy" class="underline hover:text-cyan-glow">Privacy Policy</a>.</p>
+      </div>
+    </section>
+
+    <!-- DISCLAIMER -->
+    <section class="max-w-4xl mx-auto px-5 pb-16">
+      <div class="border border-dim/30 rounded-lg p-6 text-sm text-dim">
+        <p class="font-display text-xs tracking-widest text-ink mb-2">DISCLAIMER</p>
+        <p>The UAP Research Desk publishes research summaries and analysis of public information. It does not claim that any unidentified phenomenon is extraterrestrial, non-human or otherwise explained. Evidence ratings describe the type of source, not whether a claim is true. Always read the primary source before drawing conclusions. Evolve The Cosmos LLC is not affiliated with any government agency.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-cyan-glow/10">
+    <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row gap-4 justify-between text-sm text-dim">
+      <p>© <span id="year">2026</span> Evolve The Cosmos LLC</p>
+      <div class="flex gap-6">
+        <a href="/privacy-policy" class="hover:text-cyan-glow">Privacy Policy</a>
+        <a href="/terms" class="hover:text-cyan-glow">Terms</a>
+        <a href="mailto:contact@evolvethecosmos.com" class="hover:text-cyan-glow">Contact</a>
+      </div>
+    </div>
+  </footer>
 </div>
 
-<div class="stats">
-  <div class="stat">
-    <div class="stat-number">40<span>s</span></div>
-    <div class="stat-label">Video Production Time</div>
-  </div>
-  <div class="stat">
-    <div class="stat-number">$0<span>.02</span></div>
-    <div class="stat-label">Cost Per Video</div>
-  </div>
-  <div class="stat">
-    <div class="stat-number">99<span>%</span></div>
-    <div class="stat-label">Automated Pipeline</div>
-  </div>
-</div>
-
-<section id="about">
-  <span class="section-tag">// Who We Are</span>
-  <h2 class="section-title">AI-Native.<br>Local-First. Autonomous.</h2>
-  <p class="section-sub">
-    Evolve The Cosmos is an AI-powered content and digital products platform focused on cognitive evolution, neuroscience, and technology. We help individuals and businesses leverage artificial intelligence to operate at unprecedented scale.
-  </p>
-</section>
-
-<div class="divider"></div>
-
-<section id="services">
-  <span class="section-tag">// What We Build</span>
-  <h2 class="section-title">Services &<br>Capabilities</h2>
-  <div class="cards">
-    <div class="card">
-      <span class="card-num">01</span>
-      <span class="card-icon">⚡</span>
-      <h3>AI Automation</h3>
-      <p>End-to-end autonomous content pipelines for businesses ready to scale without limits. From ideation to publication in seconds.</p>
-    </div>
-    <div class="card">
-      <span class="card-num">02</span>
-      <span class="card-icon">🧠</span>
-      <h3>Neuro Dashboard</h3>
-      <p>Track, optimize, and evolve your cognitive performance with AI-driven biometric insights and personalized protocols.</p>
-    </div>
-    <div class="card">
-      <span class="card-num">03</span>
-      <span class="card-icon">🚀</span>
-      <h3>Local AI Consulting</h3>
-      <p>Deploy powerful local AI infrastructure for your small business. Zero cloud dependency. Maximum privacy. Infinite scale.</p>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="products">
-  <span class="section-tag">// Pricing</span>
-  <h2 class="section-title">Digital Products<br>& Services</h2>
-  <p class="section-sub">All products are delivered digitally. One-time purchase. Instant access. No subscriptions.</p>
-  <div class="cards">
-    <div class="card">
-      <span class="card-num">01</span>
-      <span class="card-icon">🧠</span>
-      <h3>Neuro-Dashboard</h3>
-      <p>AI-powered cognitive performance tracking dashboard with personalized neuroscience protocols and biometric insights.</p>
-      <span class="card-price">$97 <span class="card-price-sub">one-time</span></span>
-      <a href="https://evolvethecosmos.lemonsqueezy.com/checkout/buy/PRODUCT_ID_BASIC?checkout[success_url]=https://evolvethecosmos.com/thank-you" class="card-btn lemonsqueezy-button">Buy Now</a>
-    </div>
-    <div class="card">
-      <span class="card-num">02</span>
-      <span class="card-icon">⚡</span>
-      <h3>AI Automation Blueprint</h3>
-      <p>Complete autonomous content pipeline blueprint. Scripts, templates, workflows, and automation recipes included.</p>
-      <span class="card-price">$197 <span class="card-price-sub">one-time</span></span>
-      <a href="https://evolvethecosmos.lemonsqueezy.com/checkout/buy/PRODUCT_ID_PRO?checkout[success_url]=https://evolvethecosmos.com/thank-you" class="card-btn lemonsqueezy-button">Buy Now</a>
-    </div>
-    <div class="card">
-      <span class="card-num">03</span>
-      <span class="card-icon">🚀</span>
-      <h3>Local AI Consulting</h3>
-      <p>Custom AI automation setup for your small business. Local infrastructure deployment, workflow configuration, and training.</p>
-      <span class="card-price">$297 <span class="card-price-sub">one-time</span></span>
-      <a href="https://evolvethecosmos.lemonsqueezy.com/checkout/buy/PRODUCT_ID_ELITE?checkout[success_url]=https://evolvethecosmos.com/thank-you" class="card-btn lemonsqueezy-button">Buy Now</a>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="contact">
-  <span class="section-tag">// Connect</span>
-  <h2 class="section-title">Ready To<br>Evolve?</h2>
-  <p class="section-sub">
-    Join the next frontier of human-AI collaboration. Reach out to explore how we can build the future together.
-  </p>
-  <div style="margin-top:48px;">
-    <a href="mailto:support@evolvethecosmos.com" class="btn-primary">Contact Us</a>
-  </div>
-</section>
-
-<footer>
-  <p>© 2026 Evolve The Cosmos LLC. All rights reserved.</p>
-  <div class="footer-links">
-    <a href="/privacy-policy">Privacy Policy</a>
-    <a href="/terms">Terms & Conditions</a>
-  </div>
-</footer>
-
 <script>
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
-let mx = 0, my = 0, rx = 0, ry = 0;
+  // ===== CONFIG: fill these in before launch =====
+  const KIT_FORM_ID = '10328693'; // ConvertKit (Kit) form id
+  // ===============================================
 
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cursor.style.left = mx - 6 + 'px';
-  cursor.style.top = my - 6 + 'px';
-});
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-function animateRing() {
-  rx += (mx - rx) * 0.12;
-  ry += (my - ry) * 0.12;
-  ring.style.left = rx - 18 + 'px';
-  ring.style.top = ry - 18 + 'px';
-  requestAnimationFrame(animateRing);
-}
-animateRing();
+  // Starfield (canvas)
+  (function () {
+    const c = document.getElementById('stars');
+    const ctx = c.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let stars = [];
+    function resize() {
+      c.width = innerWidth; c.height = innerHeight;
+      stars = Array.from({ length: Math.round(innerWidth * innerHeight / 9000) }, () => ({
+        x: Math.random() * c.width, y: Math.random() * c.height,
+        r: Math.random() * 1.2 + 0.2, a: Math.random(), s: Math.random() * 0.01 + 0.002
+      }));
+    }
+    function draw() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      for (const st of stars) {
+        st.a += st.s; const o = 0.35 + Math.abs(Math.sin(st.a)) * 0.6;
+        ctx.fillStyle = `rgba(232,232,240,${o})`;
+        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    }
+    addEventListener('resize', () => { resize(); if (reduce) draw(); });
+    resize(); draw();
+  })();
 
-const canvas = document.getElementById('stars');
-const ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-const starArr = Array.from({length: 200}, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  r: Math.random() * 1.5,
-  speed: 0.002 + Math.random() * 0.005,
-  phase: Math.random() * Math.PI * 2
-}));
-
-function drawStars(t) {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  starArr.forEach(s => {
-    const a = 0.1 + 0.9 * Math.abs(Math.sin(t * s.speed + s.phase));
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255,255,255,${a})`;
-    ctx.fill();
+  // Email signup (ConvertKit / Kit)
+  const form = document.getElementById('signup-form');
+  const statusBox = document.getElementById('signup-status');
+  function showStatus(msg, ok) {
+    statusBox.textContent = msg;
+    statusBox.className = 'mt-5 rounded px-4 py-3 text-base ' +
+      (ok ? 'bg-emerald-400/10 text-emerald-300 border border-emerald-400/30'
+          : 'bg-rose-400/10 text-rose-300 border border-rose-400/30');
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = form.email_address.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showStatus('Please enter a valid email address.', false); return; }
+    if (!KIT_FORM_ID) { showStatus('Signups open very soon. Please check back in a day or two.', false); return; }
+    const btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'SENDING…';
+    try {
+      const body = new FormData(); body.append('email_address', email);
+      await fetch(`https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`, { method: 'POST', body, mode: 'no-cors' });
+      showStatus('You are in. Check your inbox to confirm your email.', true);
+      form.reset();
+    } catch (err) {
+      showStatus('Something went wrong. Please try again in a moment.', false);
+    } finally { btn.disabled = false; btn.textContent = 'SUBSCRIBE'; }
   });
-  requestAnimationFrame(drawStars);
-}
-requestAnimationFrame(drawStars);
-
-window.addEventListener('resize', () => {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-});
 </script>
-
-<script>
-/* ── ETC Debug Banner ──────────────────────────────────────────
-   Visible only when ?debug=true is in the URL.
-   Shows Lemon Squeezy load status and checkout link audit.
-   Never shows in production traffic.
-─────────────────────────────────────────────────────────────── */
-(function () {
-  if (new URLSearchParams(location.search).get('debug') !== 'true') return;
-
-  // Check if LS JS loaded
-  const lsLoaded = typeof window.createLemonSqueezy === 'function'
-    || document.querySelector('script[src*="lemonsqueezy"]') !== null;
-
-  // Audit all checkout buttons on the page
-  const buttons = Array.from(document.querySelectorAll('.lemonsqueezy-button'));
-  const hasPlaceholders = buttons.some(b => b.href && b.href.includes('PRODUCT_ID'));
-
-  const banner = document.createElement('div');
-  banner.id = 'etc-debug-banner';
-  banner.style.cssText = [
-    'position:fixed','bottom:0','left:0','right:0','z-index:99999',
-    'background:rgba(3,3,8,0.97)','border-top:2px solid #00f5ff',
-    'font-family:monospace','font-size:13px','padding:14px 20px',
-    'display:flex','flex-wrap:wrap','gap:20px','align-items:center',
-  ].join(';');
-
-  const mkPill = (ok, label) => {
-    const s = document.createElement('span');
-    s.style.cssText = `
-      display:inline-flex;align-items:center;gap:6px;
-      background:${ok ? 'rgba(0,245,255,0.12)' : 'rgba(255,60,60,0.15)'};
-      border:1px solid ${ok ? '#00f5ff' : '#ff3c3c'};
-      color:${ok ? '#00f5ff' : '#ff6b6b'};
-      padding:3px 10px;border-radius:2px;font-size:12px;
-    `;
-    s.innerHTML = `<span>${ok ? '✓' : '✗'}</span> ${label}`;
-    return s;
-  };
-
-  const title = document.createElement('span');
-  title.style.cssText = 'color:#ffd700;font-weight:bold;letter-spacing:2px;font-size:11px;text-transform:uppercase;';
-  title.textContent = '⚡ ETC Debug';
-
-  banner.appendChild(title);
-  banner.appendChild(mkPill(lsLoaded,     'Lemon Squeezy JS loaded'));
-  banner.appendChild(mkPill(buttons.length > 0, `${buttons.length} checkout button(s) found`));
-  banner.appendChild(mkPill(!hasPlaceholders,    hasPlaceholders ? 'Placeholder IDs detected — wire up real IDs' : 'All checkout URLs live'));
-
-  // List each button
-  buttons.forEach((b, i) => {
-    const isPlaceholder = b.href && b.href.includes('PRODUCT_ID');
-    const label = document.createElement('span');
-    label.style.cssText = `color:${isPlaceholder ? '#ff6b6b' : '#6b6b8a'};font-size:11px;`;
-    label.textContent = `btn[${i}]: ${b.href ? b.href.replace('https://evolvethecosmos.lemonsqueezy.com/checkout/buy/', 'buy/').substring(0, 50) : 'no href'}`;
-    banner.appendChild(label);
-  });
-
-  // Close button
-  const close = document.createElement('button');
-  close.textContent = '✕';
-  close.style.cssText = 'margin-left:auto;background:none;border:none;color:#6b6b8a;font-size:18px;cursor:pointer;padding:0 4px;';
-  close.onclick = () => banner.remove();
-  banner.appendChild(close);
-
-  document.body.appendChild(banner);
-
-  // Also log to console
-  console.group('%c ETC Checkout Debug ', 'background:#030308;color:#00f5ff;font-weight:bold;padding:2px 8px;border:1px solid #00f5ff;');
-  console.log('Lemon Squeezy JS loaded:', lsLoaded);
-  console.log('Checkout buttons found:', buttons.length);
-  console.log('Has placeholder IDs:', hasPlaceholders);
-  buttons.forEach((b, i) => console.log(`  Button ${i}:`, b.href || 'no href'));
-  console.groupEnd();
-})();
-</script>
-
-<!-- Evolve The Cosmos | evolvethecosmos.com -->
 </body>
 </html>
