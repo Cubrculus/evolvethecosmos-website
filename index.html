@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!--
   Title: UAP Research Desk — Evolve The Cosmos landing page
-  File: index.html (single file: HTML + Tailwind + JS)
-  Email signup posts to Kit form KIT_FORM_ID (script at the bottom)
+  File: index.html. Styles: styles.css (built from src/input.css), script: main.js
+  Email signup posts to Kit form KIT_FORM_ID (set in main.js)
   (ConvertKit / Kit form id for the email signup). Free list only for now; paid plans come later.
 -->
 <html lang="en">
@@ -18,38 +18,11 @@
 <meta property="og:url" content="https://evolvethecosmos.com/">
 <link rel="canonical" href="https://evolvethecosmos.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: { deep: '#030308', cyan: { glow: '#00f5ff' }, violet: { glow: '#7b2fff' }, ink: '#e8e8f0', dim: '#8a8aa8' },
-        fontFamily: { display: ['Orbitron', 'sans-serif'], body: ['Rajdhani', 'sans-serif'] }
-      }
-    }
-  };
-</script>
-<style>
-  html { scroll-behavior: smooth; }
-  body { background: #030308; }
-  #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-  .grid-bg {
-    background-image: linear-gradient(rgba(0,245,255,0.035) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(0,245,255,0.035) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-  .glow { text-shadow: 0 0 24px rgba(0,245,255,0.45); }
-  .card { background: rgba(10,10,24,0.78); border: 1px solid rgba(0,245,255,0.14); backdrop-filter: blur(6px); }
-  .btn { display: inline-block; font-family: 'Orbitron', sans-serif; letter-spacing: .08em; font-size: .8rem; padding: .9rem 1.6rem; border-radius: .35rem; transition: all .2s; }
-  .btn-primary { background: #00f5ff; color: #030308; font-weight: 700; box-shadow: 0 0 22px rgba(0,245,255,.35); }
-  .btn-primary:hover { box-shadow: 0 0 36px rgba(0,245,255,.6); transform: translateY(-1px); }
-  .btn-ghost { border: 1px solid rgba(0,245,255,.5); color: #00f5ff; }
-  .btn-ghost:hover { background: rgba(0,245,255,.08); }
-  .tag { font-family: 'Orbitron', sans-serif; font-size: .65rem; letter-spacing: .14em; padding: .2rem .5rem; border-radius: .25rem; }
-  :focus-visible { outline: 2px solid #00f5ff; outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer></script>
 </head>
 <body class="font-body text-ink text-lg antialiased">
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -65,7 +38,7 @@
         <a href="#sample" class="hover:text-cyan-glow">Sample brief</a>
         <a href="#method" class="hover:text-cyan-glow">Method</a>
       </div>
-      <a href="#signup" class="btn btn-ghost !py-2 !px-4">GET THE FREE BRIEF</a>
+      <a href="#signup" class="btn btn-ghost !py-2 !px-4 whitespace-nowrap">FREE BRIEF</a>
     </nav>
   </header>
 
@@ -221,63 +194,5 @@
   </footer>
 </div>
 
-<script>
-  // ===== CONFIG: fill these in before launch =====
-  const KIT_FORM_ID = '10328693'; // ConvertKit (Kit) form id
-  // ===============================================
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Starfield (canvas)
-  (function () {
-    const c = document.getElementById('stars');
-    const ctx = c.getContext('2d');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let stars = [];
-    function resize() {
-      c.width = innerWidth; c.height = innerHeight;
-      stars = Array.from({ length: Math.round(innerWidth * innerHeight / 9000) }, () => ({
-        x: Math.random() * c.width, y: Math.random() * c.height,
-        r: Math.random() * 1.2 + 0.2, a: Math.random(), s: Math.random() * 0.01 + 0.002
-      }));
-    }
-    function draw() {
-      ctx.clearRect(0, 0, c.width, c.height);
-      for (const st of stars) {
-        st.a += st.s; const o = 0.35 + Math.abs(Math.sin(st.a)) * 0.6;
-        ctx.fillStyle = `rgba(232,232,240,${o})`;
-        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
-      }
-      if (!reduce) requestAnimationFrame(draw);
-    }
-    addEventListener('resize', () => { resize(); if (reduce) draw(); });
-    resize(); draw();
-  })();
-
-  // Email signup (ConvertKit / Kit)
-  const form = document.getElementById('signup-form');
-  const statusBox = document.getElementById('signup-status');
-  function showStatus(msg, ok) {
-    statusBox.textContent = msg;
-    statusBox.className = 'mt-5 rounded px-4 py-3 text-base ' +
-      (ok ? 'bg-emerald-400/10 text-emerald-300 border border-emerald-400/30'
-          : 'bg-rose-400/10 text-rose-300 border border-rose-400/30');
-  }
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = form.email_address.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showStatus('Please enter a valid email address.', false); return; }
-    if (!KIT_FORM_ID) { showStatus('Signups open very soon. Please check back in a day or two.', false); return; }
-    const btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'SENDING…';
-    try {
-      const body = new FormData(); body.append('email_address', email);
-      await fetch(`https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`, { method: 'POST', body, mode: 'no-cors' });
-      showStatus('You are in. Check your inbox to confirm your email.', true);
-      form.reset();
-    } catch (err) {
-      showStatus('Something went wrong. Please try again in a moment.', false);
-    } finally { btn.disabled = false; btn.textContent = 'SUBSCRIBE'; }
-  });
-</script>
 </body>
 </html>

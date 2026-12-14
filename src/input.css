@@ -1,0 +1,23 @@
+/* Title: Evolve The Cosmos — Tailwind source for index.html. Build: npx tailwindcss@3 -i src/input.css -o styles.css --minify */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+  html { scroll-behavior: smooth; }
+  body { background: #030308; }
+  #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .grid-bg {
+    background-image: linear-gradient(rgba(0,245,255,0.035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,245,255,0.035) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .glow { text-shadow: 0 0 24px rgba(0,245,255,0.45); }
+  .card { background: rgba(10,10,24,0.78); border: 1px solid rgba(0,245,255,0.14); backdrop-filter: blur(6px); }
+  .btn { display: inline-block; font-family: 'Orbitron', sans-serif; letter-spacing: .08em; font-size: .8rem; padding: .9rem 1.6rem; border-radius: .35rem; transition: all .2s; }
+  .btn-primary { background: #00f5ff; color: #030308; font-weight: 700; box-shadow: 0 0 22px rgba(0,245,255,.35); }
+  .btn-primary:hover { box-shadow: 0 0 36px rgba(0,245,255,.6); transform: translateY(-1px); }
+  .btn-ghost { border: 1px solid rgba(0,245,255,.5); color: #00f5ff; }
+  .btn-ghost:hover { background: rgba(0,245,255,.08); }
+  .tag { font-family: 'Orbitron', sans-serif; font-size: .65rem; letter-spacing: .14em; padding: .2rem .5rem; border-radius: .25rem; }
+  :focus-visible { outline: 2px solid #00f5ff; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
